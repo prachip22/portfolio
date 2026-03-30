@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prachi Doshi — UX/UI Designer</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#0f0e0d;--paper:#f5f2eb;--paper2:#ede9df;--accent:#e8472b;--yellow:#f5c842;--teal:#2bb5a0;--muted:#7a7570;--white:#fff;--border:rgba(15,14,13,0.12)}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--paper);color:var(--ink);overflow-x:hidden;cursor:none}
+.cursor{position:fixed;width:12px;height:12px;background:var(--accent);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .3s,height .3s,background .3s;mix-blend-mode:multiply}
+.cursor-ring{position:fixed;width:36px;height:36px;border:1.5px solid var(--ink);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:width .3s,height .3s}
+.cursor.hovered{width:20px;height:20px;background:var(--yellow)}
+.cursor-ring.hovered{width:56px;height:56px;border-color:var(--accent)}
+nav{position:sticky;top:0;z-index:100;padding:1.25rem 3rem;display:flex;justify-content:space-between;align-items:center;background:rgba(245,242,235,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+.nav-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.1rem;letter-spacing:-.02em;color:var(--ink);text-decoration:none;position:relative}
+.nav-logo::after{content:'';position:absolute;bottom:-2px;left:0;right:0;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.nav-logo:hover::after{transform:scaleX(1)}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{font-size:.85rem;font-weight:400;color:var(--muted);text-decoration:none;letter-spacing:.04em;transition:color .2s}
+.nav-links a:hover{color:var(--ink)}
+.nav-links a.active{color:var(--ink);font-weight:500;border-bottom:1.5px solid var(--accent);padding-bottom:1px}
+.nav-status{display:flex;align-items:center;gap:.5rem;font-size:.8rem;color:var(--muted);background:var(--white);border:1px solid var(--border);border-radius:999px;padding:.35rem .9rem;transition:border-color .2s,box-shadow .2s}
+.nav-status:hover{border-color:#2bb5a0;box-shadow:0 0 0 3px rgba(43,181,160,.1)}
+.status-dot{width:7px;height:7px;background:#2bb5a0;border-radius:50%;animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.6;transform:scale(.85)}}
+.prog{position:absolute;bottom:0;left:0;height:2px;background:var(--accent);width:0;transition:width .1s}
+.hero{min-height:calc(100vh - 70px);display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:4rem 3rem 3rem;gap:3rem;position:relative;overflow:hidden}
+.hero-bg-grid{position:absolute;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:60px 60px;opacity:.4;z-index:0}
+.hero-left{position:relative;z-index:1}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:.5rem;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:1.5rem;opacity:0;animation:fadeUp .6s .2s forwards}
+.eyebrow-line{width:24px;height:1px;background:var(--muted)}
+.hero-name{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(3.5rem,7vw,6rem);line-height:.9;letter-spacing:-.03em;color:var(--ink);margin-bottom:1.5rem;opacity:0;animation:fadeUp .7s .35s forwards}
+.hero-name .underline-accent{position:relative;display:inline-block}
+.hero-name .underline-accent::after{content:'';position:absolute;bottom:4px;left:0;right:0;height:6px;background:var(--yellow);z-index:-1;transform:scaleX(0);transform-origin:left;animation:revealLine .5s 1s forwards}
+@keyframes revealLine{to{transform:scaleX(1)}}
+.hero-tagline{font-size:clamp(1rem,1.8vw,1.3rem);line-height:1.5;color:var(--muted);max-width:420px;margin-bottom:2.5rem;font-weight:300;opacity:0;animation:fadeUp .7s .5s forwards}
+.hero-tagline em{font-style:italic;color:var(--ink);font-weight:400}
+.hero-ctas{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;opacity:0;animation:fadeUp .7s .65s forwards}
+.btn-primary{display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 1.8rem;background:var(--ink);color:var(--white);border-radius:999px;font-size:.9rem;font-weight:500;text-decoration:none;cursor:none;transition:transform .2s,box-shadow .2s;position:relative;overflow:hidden}
+.btn-primary::before{content:'';position:absolute;inset:0;background:var(--accent);transform:translateX(-100%);transition:transform .3s ease;border-radius:inherit}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(15,14,13,.2)}
+.btn-primary:hover::before{transform:translateX(0)}
+.btn-primary span{position:relative;z-index:1}
+.btn-ghost{display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 1.8rem;background:transparent;color:var(--ink);border-radius:999px;font-size:.9rem;font-weight:400;text-decoration:none;border:1.5px solid var(--ink);cursor:none;transition:transform .2s,background .2s,color .2s}
+.btn-ghost:hover{background:var(--ink);color:var(--white);transform:translateY(-2px)}
+.hero-right{position:relative;z-index:1;display:flex;justify-content:center;align-items:center;min-height:500px;opacity:0;animation:fadeIn .8s .7s forwards}
+.puzzle-container{position:relative;width:380px;height:380px}
+.puzzle-piece{position:absolute;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4rem;font-family:'Syne',sans-serif;font-weight:700;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;cursor:none;transition:transform .3s cubic-bezier(.34,1.56,.64,1),box-shadow .3s;user-select:none}
+.puzzle-piece:hover{transform:scale(1.06) rotate(-1deg)!important;box-shadow:0 16px 40px rgba(0,0,0,.2);z-index:10}
+.puzzle-piece .piece-icon{font-size:1.4rem}
+.pp-ux{width:160px;height:160px;background:var(--accent);color:#fff;top:10px;left:10px;border-radius:8px 8px 60px 8px;transform:rotate(-2deg);animation:pieceIn .5s .9s both}
+.pp-ui{width:160px;height:160px;background:var(--yellow);color:var(--ink);top:10px;right:10px;border-radius:8px 8px 8px 60px;transform:rotate(2.5deg);animation:pieceIn .5s 1.05s both}
+.pp-research{width:160px;height:160px;background:#2bb5a0;color:#fff;bottom:10px;left:10px;border-radius:8px 60px 8px 8px;transform:rotate(1.5deg);animation:pieceIn .5s 1.2s both}
+.pp-figma{width:160px;height:160px;background:var(--paper2);color:var(--ink);border:1.5px solid var(--border);bottom:10px;right:10px;border-radius:60px 8px 8px 8px;transform:rotate(-1.5deg);animation:pieceIn .5s 1.35s both}
+.pp-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)!important;width:80px;height:80px;background:var(--ink);border-radius:50%;display:flex;align-items:center;justify-content:center;z-index:5;animation:pieceIn .5s 1.5s both;cursor:none;transition:transform .3s cubic-bezier(.34,1.56,.64,1)!important}
+.pp-center:hover{transform:translate(-50%,-50%) scale(1.15)!important}
+.pp-center svg{width:32px;height:32px;fill:var(--white)}
+@keyframes pieceIn{from{opacity:0;transform:scale(.6)}to{opacity:1}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.scroll-hint{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.4rem;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);opacity:0;animation:fadeIn .6s 2s forwards}
+.scroll-line{width:1px;height:40px;background:linear-gradient(to bottom,var(--muted),transparent);animation:scrollPulse 1.5s ease-in-out infinite}
+@keyframes scrollPulse{0%,100%{transform:scaleY(1);opacity:1}50%{transform:scaleY(.6);opacity:.4}}
+.ticker-section{padding:1.2rem 0;background:var(--ink);overflow:hidden;display:flex}
+.ticker-track{display:flex;animation:ticker 20s linear infinite;white-space:nowrap}
+.ticker-item{display:inline-flex;align-items:center;gap:1.5rem;padding:0 2rem;font-family:'Syne',sans-serif;font-size:.8rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--paper);opacity:.7}
+.ticker-item .dot{width:5px;height:5px;background:var(--accent);border-radius:50%;flex-shrink:0;opacity:1}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.about-section{padding:6rem 3rem;display:grid;grid-template-columns:1fr 2fr;gap:5rem;align-items:start;max-width:1100px;margin:0 auto}
+.about-label{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:.6rem;padding-top:.5rem}
+.about-label::before{content:'';width:16px;height:1px;background:var(--muted)}
+.about-text{font-family:'Syne',sans-serif;font-size:clamp(1.4rem,2.5vw,2rem);font-weight:500;line-height:1.35;letter-spacing:-.02em;color:var(--ink)}
+.about-text .highlight{color:var(--accent);font-style:italic}
+.about-text .highlight-y{background:var(--yellow);padding:0 4px;border-radius:3px}
+.skills-section{padding:4rem 3rem 6rem;max-width:1100px;margin:0 auto}
+.skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:16px;overflow:hidden}
+.skill-card{background:var(--white);padding:2rem 1.75rem;transition:background .25s;position:relative;overflow:hidden;cursor:none}
+.skill-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--skill-color,var(--ink));transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.skill-card:hover::before{transform:scaleX(1)}
+.skill-card:hover{background:var(--paper)}
+.skill-icon{width:40px;height:40px;border-radius:10px;background:var(--skill-bg,var(--paper2));display:flex;align-items:center;justify-content:center;margin-bottom:1rem;font-size:1.1rem}
+.skill-name{font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;margin-bottom:.4rem;color:var(--ink)}
+.skill-desc{font-size:.82rem;color:var(--muted);line-height:1.5}
+.contact-section{padding:0 3rem 6rem;max-width:1100px;margin:0 auto}
+.contact-card{background:var(--ink);border-radius:24px;padding:3.5rem;display:flex;align-items:center;justify-content:space-between;gap:2rem;flex-wrap:wrap;position:relative;overflow:hidden}
+.contact-card::before{content:'✦';position:absolute;right:3rem;top:50%;transform:translateY(-50%);font-size:8rem;color:rgba(245,200,66,.08);font-family:'Syne',sans-serif;pointer-events:none}
+.contact-eyebrow{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(245,242,235,.4);margin-bottom:1rem}
+.contact-heading{font-family:'Syne',sans-serif;font-size:clamp(1.6rem,3vw,2.4rem);font-weight:800;color:var(--paper);line-height:1.15;letter-spacing:-.02em}
+.contact-heading span{color:var(--yellow)}
+.email-pill{display:inline-flex;align-items:center;gap:.7rem;padding:.9rem 1.6rem;background:var(--paper);color:var(--ink);border-radius:999px;font-size:.9rem;font-weight:500;text-decoration:none;cursor:none;transition:transform .2s,background .2s,box-shadow .2s;white-space:nowrap}
+.email-pill:hover{background:var(--yellow);transform:translateY(-3px);box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.email-pill svg{width:18px;height:18px;flex-shrink:0}
+.links-section{padding:0 3rem 3rem;display:flex;gap:1rem;flex-wrap:wrap;max-width:1100px;margin:0 auto}
+.link-pill{display:inline-flex;align-items:center;gap:.6rem;padding:.7rem 1.4rem;border:1.5px solid var(--border);border-radius:999px;font-size:.85rem;color:var(--ink);text-decoration:none;background:var(--white);cursor:none;transition:border-color .2s,box-shadow .2s,transform .2s}
+.link-pill:hover{border-color:var(--ink);box-shadow:3px 3px 0 var(--ink);transform:translate(-2px,-2px)}
+.link-pill svg{width:16px;height:16px}
+footer{padding:2rem 3rem;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
+.footer-name{font-family:'Syne',sans-serif;font-weight:800;font-size:.9rem;color:var(--ink)}
+.footer-note{font-size:.75rem;color:var(--muted);display:flex;align-items:center;gap:.4rem}
+.footer-heart{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+<nav>
+  <a href="index.html" class="nav-logo">P ✦</a>
+  <ul class="nav-links">
+    <li><a href="index.html" class="active">Home</a></li>
+    <li><a href="work.html">Work</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="about.html#contact">Contact</a></li>
+  </ul>
+  <div class="nav-status"><span class="status-dot"></span>Open to work</div>
+  <div class="prog" id="prog"></div>
+</nav>
+<section class="hero">
+  <div class="hero-bg-grid"></div>
+  <div class="hero-left">
+    <div class="hero-eyebrow"><span class="eyebrow-line"></span>UX · UI · Research</div>
+    <h1 class="hero-name">Hi, I'm<br><span class="underline-accent">Prachi</span> —</h1>
+    <p class="hero-tagline">I see design as a puzzle.<br><em>Every brief is a missing piece</em> I can't rest until I've found.</p>
+    <div class="hero-ctas">
+      <a href="work.html" class="btn-primary"><span>View my work</span><span>→</span></a>
+      <a href="#" class="btn-ghost">Download CV</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="puzzle-container">
+      <div class="puzzle-piece pp-ux"><div class="piece-icon">🔍</div>UX Design</div>
+      <div class="puzzle-piece pp-ui"><div class="piece-icon">✦</div>UI Design</div>
+      <div class="puzzle-piece pp-research"><div class="piece-icon">⚡</div>Research</div>
+      <div class="puzzle-piece pp-figma"><div class="piece-icon">◈</div>Systems</div>
+      <div class="pp-center"><svg viewBox="0 0 24 24"><path d="M2 12C2 7.03 6.48 3 12 3c1.83 0 3.55.49 5.03 1.35L4.69 16.69A9.93 9.93 0 012 12zm10 9c-1.83 0-3.55-.49-5.03-1.35l12.34-12.34A9.93 9.93 0 0122 12c0 4.97-4.48 9-10 9z"/></svg></div>
+    </div>
+  </div>
+  <div class="scroll-hint"><div class="scroll-line"></div>Scroll</div>
+</section>
+<div class="ticker-section">
+  <div class="ticker-track">
+    <span class="ticker-item"><span class="dot"></span>User Research</span><span class="ticker-item"><span class="dot"></span>Wireframing</span><span class="ticker-item"><span class="dot"></span>Prototyping</span><span class="ticker-item"><span class="dot"></span>Figma</span><span class="ticker-item"><span class="dot"></span>Design Systems</span><span class="ticker-item"><span class="dot"></span>Accessibility</span><span class="ticker-item"><span class="dot"></span>Data-driven Design</span><span class="ticker-item"><span class="dot"></span>Interaction Design</span><span class="ticker-item"><span class="dot"></span>User Research</span><span class="ticker-item"><span class="dot"></span>Wireframing</span><span class="ticker-item"><span class="dot"></span>Prototyping</span><span class="ticker-item"><span class="dot"></span>Figma</span><span class="ticker-item"><span class="dot"></span>Design Systems</span><span class="ticker-item"><span class="dot"></span>Accessibility</span><span class="ticker-item"><span class="dot"></span>Data-driven Design</span><span class="ticker-item"><span class="dot"></span>Interaction Design</span>
+  </div>
+</div>
+<section class="about-section">
+  <div class="about-label">About me</div>
+  <div class="about-text">Early-career designer with a <span class="highlight">full-stack design brain</span> — I research, I sketch, I prototype, and I build systems. Not because I have to, but because every step of the puzzle <span class="highlight-y">matters</span>.</div>
+</section>
+<section class="skills-section">
+  <div class="skills-grid">
+    <div class="skill-card" style="--skill-color:#e8472b;--skill-bg:#fce8e5"><div class="skill-icon">🔍</div><div class="skill-name">User Research</div><div class="skill-desc">Interviews, usability tests, and synthesis that ground every decision in real human need.</div></div>
+    <div class="skill-card" style="--skill-color:#f5c842;--skill-bg:#fef9e6"><div class="skill-icon">✦</div><div class="skill-name">UI Design</div><div class="skill-desc">Visual systems, component design, and pixel-level craft that make products feel inevitable.</div></div>
+    <div class="skill-card" style="--skill-color:#2bb5a0;--skill-bg:#e0f5f2"><div class="skill-icon">⚡</div><div class="skill-name">Prototyping</div><div class="skill-desc">High-fidelity Figma prototypes with interactions that communicate the full vision.</div></div>
+    <div class="skill-card" style="--skill-color:#7c6af7;--skill-bg:#eeecfe"><div class="skill-icon">◈</div><div class="skill-name">Design Systems</div><div class="skill-desc">Scalable, documented component libraries that help teams ship faster.</div></div>
+    <div class="skill-card" style="--skill-color:#e8472b;--skill-bg:#fce8e5"><div class="skill-icon">◎</div><div class="skill-name">Accessibility</div><div class="skill-desc">WCAG-aware design — inclusivity baked in from the start, never an afterthought.</div></div>
+    <div class="skill-card" style="--skill-color:#0f0e0d;--skill-bg:#e8e5df"><div class="skill-icon">📊</div><div class="skill-name">Data-driven</div><div class="skill-desc">Metrics-informed decisions — knowing when to trust data and when to trust the person.</div></div>
+  </div>
+</section>
+<div class="contact-section">
+  <div class="contact-card">
+    <div>
+      <div class="contact-eyebrow">Let's connect</div>
+      <div class="contact-heading">Got a puzzle<br>that needs <span>solving?</span></div>
+    </div>
+    <a href="mailto:doshi.prachi22@gmail.com" class="email-pill" id="emailPill">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+      <span id="emailText">doshi.prachi22@gmail.com</span>
+    </a>
+  </div>
+</div>
+<div class="links-section">
+  <a href="https://www.linkedin.com/in/prachi-doshi-623ba8356/" target="_blank" rel="noopener" class="link-pill"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn</a>
+  <a href="https://www.behance.net/prachidoshi2" target="_blank" rel="noopener" class="link-pill"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 7h-7v-2h7v2zm1.726 10c-.442 1.297-2.029 3-5.101 3-3.074 0-5.564-1.729-5.564-5.675 0-3.91 2.325-5.92 5.466-5.92 3.082 0 4.964 1.908 5.152 4.096 0 .092.001 2.222.001 2.222h-8.432c.074 2.246 1.834 2.921 3.256 2.921 1.096 0 2.457-.655 2.78-1.644h2.442zm-8.432-3.882h5.719c-.214-1.639-1.503-2.193-2.614-2.193-1.488 0-2.658.895-3.105 2.193zm-10.057-7.118h5.761c3.15 0 4.96 1.408 4.96 3.664 0 1.259-.886 2.05-1.921 2.593 1.488.351 2.602 1.639 2.602 3.326 0 2.264-1.796 3.417-4.484 3.417h-6.918v-13h1z"/></svg>Behance</a>
+  <a href="about.html" class="link-pill"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>About me</a>
+</div>
+<footer>
+  <div class="footer-name">Prachi ✦</div>
+  <div class="footer-note">Designed with <span class="footer-heart">♥</span> & a lot of curiosity</div>
+</footer>
+<script>
+const cursor=document.getElementById('cursor'),cursorRing=document.getElementById('cursorRing');
+let mx=-100,my=-100,rx=-100,ry=-100;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cursor.style.left=mx+'px';cursor.style.top=my+'px';});
+(function loop(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;cursorRing.style.left=rx+'px';cursorRing.style.top=ry+'px';requestAnimationFrame(loop);})();
+document.querySelectorAll('a,button,.puzzle-piece,.pp-center,.skill-card,.link-pill').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cursor.classList.add('hovered');cursorRing.classList.add('hovered');});
+  el.addEventListener('mouseleave',()=>{cursor.classList.remove('hovered');cursorRing.classList.remove('hovered');});
+});
+const pieces=document.querySelectorAll('.puzzle-piece');
+document.addEventListener('mousemove',e=>{
+  pieces.forEach(p=>{
+    const r=p.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+    const dx=e.clientX-cx,dy=e.clientY-cy,dist=Math.sqrt(dx*dx+dy*dy);
+    if(dist<200&&!p.matches(':hover')){const push=Math.max(0,(200-dist)/200)*6,angle=Math.atan2(dy,dx);p.style.transform=`translate(${Math.cos(angle)*push*-.5}px,${Math.sin(angle)*push*-.5}px) rotate(${push*.5}deg)`;}
+    else if(!p.matches(':hover')){p.style.transform='';}
+  });
+});
+document.addEventListener('scroll',()=>{
+  const h=document.documentElement.scrollHeight-window.innerHeight;
+  const p=document.getElementById('prog');
+  if(p) p.style.width=(window.scrollY/h*100)+'%';
+});
+document.getElementById('emailPill').addEventListener('click', e => {
+  e.preventDefault();
+  navigator.clipboard.writeText('doshi.prachi22@gmail.com').then(() => {
+    const t = document.getElementById('emailText');
+    t.textContent = 'Copied to clipboard!';
+    setTimeout(() => t.textContent = 'doshi.prachi22@gmail.com', 2000);
+  });
+});
+</script>
+</body>
+</html>

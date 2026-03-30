@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Call Astro — Case Study · Prachi Doshi</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#0f0e0d;--paper:#f5f2eb;--white:#fff;--muted:#7a7570;--border:rgba(15,14,13,0.1);--yellow:#f5c842;--ab:#0e0b1f;--ag:#c9a84c;--av:#7c5cbf}
+body{font-family:'DM Sans',sans-serif;background:var(--paper);color:var(--ink);overflow-x:hidden;cursor:none}
+/* CURSOR */
+.cursor{position:fixed;width:12px;height:12px;background:var(--ag);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .3s,height .3s,background .3s}
+.cursor-ring{position:fixed;width:36px;height:36px;border:1.5px solid rgba(232,223,248,.5);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:width .3s,height .3s}
+.cursor.big{width:44px;height:44px;opacity:.2}
+.cursor-ring.big{width:44px;height:44px;border-color:var(--ag)}
+nav{position:sticky;top:0;z-index:100;padding:1.25rem 3rem;display:flex;justify-content:space-between;align-items:center;background:rgba(14,11,31,.95);backdrop-filter:blur(12px);border-bottom:1px solid rgba(124,92,191,.2)}
+.nav-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.1rem;letter-spacing:-.02em;color:#fff;text-decoration:none;position:relative}
+.nav-logo::after{content:'';position:absolute;bottom:-2px;left:0;right:0;height:2px;background:var(--ag);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.nav-logo:hover::after{transform:scaleX(1)}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{font-size:.85rem;color:rgba(232,223,248,.5);text-decoration:none;letter-spacing:.04em;transition:color .2s}
+.nav-links a:hover{color:#fff}
+.nav-links a.active{color:#fff;font-weight:500;border-bottom:1.5px solid var(--ag);padding-bottom:1px}
+.nav-status{display:flex;align-items:center;gap:.5rem;font-size:.8rem;color:rgba(232,223,248,.8);background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:.35rem .9rem;transition:border-color .2s,box-shadow .2s;text-decoration:none}
+.nav-status:hover{border-color:var(--ag);box-shadow:0 0 0 3px rgba(201,168,76,.1)}
+.status-dot{width:7px;height:7px;background:var(--ag);border-radius:50%;animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.6;transform:scale(.85)}}
+.prog{position:absolute;bottom:0;left:0;height:2px;background:var(--ag);width:0;transition:width .1s}
+.hero{background:var(--ab);padding:4rem 2.5rem 0;position:relative;overflow:hidden;min-height:90vh;display:flex;flex-direction:column;justify-content:space-between}
+.star{position:absolute;border-radius:50%;background:#fff;animation:twinkle var(--d,3s) ease-in-out infinite var(--dl,0s)}
+@keyframes twinkle{0%,100%{opacity:var(--lo,.2)}50%{opacity:var(--hi,.8)}}
+.glow{position:absolute;border-radius:50%;pointer-events:none}
+.g1{width:500px;height:500px;background:radial-gradient(circle,rgba(124,92,191,.22) 0%,transparent 70%);top:-100px;right:-80px}
+.g2{width:350px;height:350px;background:radial-gradient(circle,rgba(201,168,76,.14) 0%,transparent 70%);bottom:60px;left:-60px}
+.hero-inner{position:relative;z-index:2;max-width:860px;margin:0 auto;width:100%;flex:1;display:flex;flex-direction:column;justify-content:center;padding-bottom:2rem}
+.h-crumb{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(232,223,248,.35);margin-bottom:1.5rem}
+.h-crumb em{color:var(--ag);font-style:normal}
+.h-tags{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:1.4rem}
+.htag{padding:.22rem .72rem;border-radius:999px;font-size:.68rem;font-weight:500;letter-spacing:.05em;text-transform:uppercase;border:1px solid rgba(201,168,76,.3);color:var(--ag);background:rgba(201,168,76,.08)}
+.htag-v{border-color:rgba(124,92,191,.4);color:#c4aef0;background:rgba(124,92,191,.12)}
+.hero-glyph{font-size:3rem;margin-bottom:1rem;animation:float 4s ease-in-out infinite;display:inline-block;filter:drop-shadow(0 0 14px rgba(201,168,76,.5))}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.h-title{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(2.2rem,5.5vw,4.2rem);line-height:.95;letter-spacing:-.03em;color:#fff;margin-bottom:1.2rem}
+.h-title em{font-style:normal;color:var(--ag)}
+.h-sub{font-size:clamp(.88rem,1.5vw,1.05rem);line-height:1.7;color:rgba(232,223,248,.6);max-width:560px;margin-bottom:2.5rem;font-weight:300}
+.h-meta{display:flex;gap:2.5rem;flex-wrap:wrap;padding-bottom:2.5rem}
+.ml{font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(232,223,248,.35);margin-bottom:.25rem}
+.mv{font-family:'Syne',sans-serif;font-size:.88rem;font-weight:700;color:rgba(232,223,248,.85)}
+.hero-strip{position:relative;z-index:2;border-top:1px solid rgba(124,92,191,.2);padding:1rem 0;overflow:hidden}
+.strip-track{display:flex;animation:ticker 20s linear infinite;white-space:nowrap}
+.strip-item{display:inline-flex;align-items:center;gap:1.2rem;padding:0 1.8rem;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(232,223,248,.25);flex-shrink:0}
+.strip-item .dot{width:4px;height:4px;border-radius:50%;background:var(--ag);opacity:.6;flex-shrink:0}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.sec{padding:5rem 2.5rem;max-width:860px;margin:0 auto;opacity:0;transform:translateY(24px);transition:opacity .65s,transform .65s}
+.sec.vis{opacity:1;transform:translateY(0)}
+.eyebrow{display:flex;align-items:center;gap:.7rem;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:1.1rem}
+.eyebrow .n{font-family:'Syne',sans-serif;font-weight:800;font-size:.85rem;color:var(--ag)}
+.eyebrow::after{content:'';flex:1;height:1px;background:var(--border)}
+.sec-title{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(1.5rem,2.8vw,2.2rem);line-height:1.1;letter-spacing:-.025em;color:var(--ink);margin-bottom:1.1rem}
+.body-text{font-size:.95rem;line-height:1.75;color:#4a4540;margin-bottom:1rem}
+.callout{margin:2rem 0;padding:1.6rem 1.8rem 1.6rem 2.2rem;background:#f0ebff;border-left:4px solid var(--av);border-radius:0 12px 12px 0;font-family:'Syne',sans-serif;font-size:clamp(.95rem,1.6vw,1.15rem);font-weight:600;line-height:1.45;color:#2a1a50;font-style:italic}
+.callout-gold{margin:2rem 0;padding:1.4rem 1.7rem;background:#fffbf0;border:1px solid rgba(201,168,76,.3);border-radius:12px;display:flex;gap:1rem;align-items:flex-start}
+.cg-icon{font-size:1.3rem;flex-shrink:0;margin-top:.1rem}
+.cg-text{font-size:.9rem;line-height:1.6;color:#6b4f10}
+.cg-text strong{color:#4a3500;font-weight:600}
+.callout-dark{margin:2rem 0;padding:1.5rem 1.8rem;background:var(--ab);border-radius:12px;border:1px solid rgba(124,92,191,.25)}
+.cd-label{font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ag);margin-bottom:.6rem}
+.cd-text{font-family:'Syne',sans-serif;font-size:clamp(.9rem,1.5vw,1.05rem);font-weight:600;line-height:1.5;color:rgba(232,223,248,.88)}
+.ch-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:2rem 0}
+.ch-card{padding:1.4rem;border-radius:14px;border:1px solid var(--border);background:var(--white);transition:border-color .2s}
+.ch-card:hover{border-color:rgba(124,92,191,.3)}
+.ch-icon{font-size:1.3rem;margin-bottom:.6rem}
+.ch-title{font-family:'Syne',sans-serif;font-weight:700;font-size:.88rem;color:var(--ink);margin-bottom:.35rem}
+.ch-desc{font-size:.8rem;line-height:1.55;color:var(--muted)}
+.vis-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:16px;overflow:hidden;margin:2rem 0}
+.vis-card{background:var(--white);padding:1.6rem 1.4rem;transition:background .2s;position:relative;overflow:hidden}
+.vis-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--vc,var(--av));transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.vis-card:hover::before{transform:scaleX(1)}
+.vis-card:hover{background:#f9f7fe}
+.vc-swatch{width:36px;height:36px;border-radius:10px;margin-bottom:.9rem}
+.vc-title{font-family:'Syne',sans-serif;font-weight:700;font-size:.88rem;color:var(--ink);margin-bottom:.35rem}
+.vc-desc{font-size:.78rem;line-height:1.5;color:var(--muted)}
+.site-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:2rem 0}
+.site-card{padding:1.5rem;border-radius:14px;border:1px solid var(--border);background:var(--white)}
+.sc-label{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:.8rem;display:flex;align-items:center;gap:.5rem}
+.sc-label::before{content:'';width:12px;height:1px;background:var(--muted)}
+.sc-title{font-family:'Syne',sans-serif;font-weight:700;font-size:.95rem;color:var(--ink);margin-bottom:.5rem}
+.sc-text{font-size:.82rem;line-height:1.55;color:var(--muted)}
+.sc-tag{display:inline-flex;margin-top:.8rem;padding:.2rem .65rem;border-radius:999px;font-size:.68rem;background:#f0ebff;color:var(--av);border:1px solid rgba(124,92,191,.25)}
+.flow-wrap{margin:2rem 0;display:flex;flex-direction:column;gap:0}
+.flow-step{display:flex;gap:1.2rem;align-items:flex-start;position:relative}
+.flow-step:not(:last-child)::before{content:'';position:absolute;left:20px;top:44px;bottom:-12px;width:1px;background:rgba(232,118,58,.2)}
+.fs-icon{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;background:#fff5e6;border:1px solid rgba(232,118,58,.2)}
+.fs-body{padding:1.25rem 1.4rem;background:var(--white);border:1px solid var(--border);border-radius:12px;flex:1;margin-bottom:12px;transition:border-color .2s}
+.fs-body:hover{border-color:rgba(232,118,58,.3)}
+.fs-title{font-family:'Syne',sans-serif;font-weight:700;font-size:.88rem;color:var(--ink);margin-bottom:.3rem}
+.fs-desc{font-size:.8rem;line-height:1.55;color:var(--muted)}
+.fs-note{display:inline-block;margin-top:.5rem;padding:.2rem .6rem;border-radius:6px;font-size:.68rem;font-weight:500;background:#fff5e6;color:#c45f20;border:1px solid rgba(232,118,58,.2)}
+.out-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:2rem 0}
+.out-card{padding:1.6rem 1.4rem;border-radius:14px;text-align:center}
+.oc-a{background:var(--ab);border:1px solid rgba(201,168,76,.2)}
+.oc-b{background:#fff8ec;border:1px solid rgba(201,168,76,.2)}
+.oc-c{background:#f0ebff;border:1px solid rgba(124,92,191,.2)}
+.oc-num{font-family:'Syne',sans-serif;font-weight:800;font-size:2.2rem;line-height:1;margin-bottom:.4rem}
+.oc-a .oc-num{color:var(--ag)}
+.oc-b .oc-num{color:#7a5010}
+.oc-c .oc-num{color:var(--av)}
+.oc-lbl{font-size:.78rem;line-height:1.4}
+.oc-a .oc-lbl{color:rgba(232,223,248,.55)}
+.oc-b .oc-lbl{color:#7a5010}
+.oc-c .oc-lbl{color:#4a2a90}
+.learn-list{display:flex;flex-direction:column;gap:.8rem;margin:1.5rem 0}
+.learn-item{display:flex;gap:.9rem;align-items:flex-start;padding:1.2rem 1.4rem;background:var(--white);border:1px solid var(--border);border-radius:12px;transition:border-color .2s}
+.learn-item:hover{border-color:rgba(201,168,76,.35)}
+.li-ico{font-size:1.1rem;flex-shrink:0}
+.li-txt{font-size:.88rem;line-height:1.6;color:#4a4540}
+.li-txt strong{color:var(--ink);font-weight:500}
+.divider{max-width:860px;margin:0 auto;height:1px;background:var(--border)}
+.cta-sec{padding:4rem 2.5rem 5rem;max-width:860px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--border);gap:2rem;flex-wrap:wrap;opacity:0;transform:translateY(20px);transition:opacity .6s,transform .6s}
+.cta-sec.vis{opacity:1;transform:translateY(0)}
+.cta-note{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:.4rem}
+.cta-head{font-family:'Syne',sans-serif;font-weight:800;font-size:1.3rem;letter-spacing:-.02em;color:var(--ink)}
+.cta-btns{display:flex;gap:.8rem;flex-wrap:wrap}
+.btn-d{display:inline-flex;align-items:center;gap:.5rem;padding:.75rem 1.5rem;background:var(--ab);color:#fff;border-radius:999px;font-size:.82rem;font-weight:500;text-decoration:none;transition:transform .2s}
+.btn-d:hover{transform:translateY(-2px)}
+.btn-g{display:inline-flex;align-items:center;gap:.5rem;padding:.75rem 1.5rem;border:1.5px solid var(--border);border-radius:999px;font-size:.82rem;color:var(--ink);text-decoration:none;background:var(--white);transition:border-color .2s,transform .2s}
+.btn-g:hover{border-color:var(--ink);box-shadow:3px 3px 0 var(--yellow);transform:translate(-2px,-2px)}
+</style>
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+<nav>
+  <a href="index.html" class="nav-logo">P ✦</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="work.html" class="active">Work</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="about.html#contact">Contact</a></li>
+  </ul>
+  <div class="nav-status"><span class="status-dot"></span>Open to work</div>
+  <div class="prog" id="prog"></div>
+</nav>
+<section class="hero">
+  <div class="star" style="width:2px;height:2px;top:8%;left:15%;--d:2.8s;--dl:0s;--lo:.15;--hi:.9"></div>
+  <div class="star" style="width:1px;height:1px;top:20%;left:75%;--d:3.5s;--dl:.5s;--lo:.1;--hi:.7"></div>
+  <div class="star" style="width:2px;height:2px;top:50%;left:6%;--d:2.2s;--dl:1s;--lo:.2;--hi:1"></div>
+  <div class="star" style="width:1px;height:1px;top:65%;left:88%;--d:4s;--dl:.3s;--lo:.1;--hi:.6"></div>
+  <div class="star" style="width:2px;height:2px;top:35%;left:92%;--d:3s;--dl:1.2s;--lo:.15;--hi:.85"></div>
+  <div class="star" style="width:2px;height:2px;top:12%;left:58%;--d:3.8s;--dl:.2s;--lo:.2;--hi:.9"></div>
+  <div class="glow g1"></div><div class="glow g2"></div>
+  <div class="hero-inner">
+    <div class="h-crumb">Work <em>/</em> Case Study <em>/</em> Call Astro</div>
+    <div class="h-tags">
+      <span class="htag">Website Design</span><span class="htag">Mobile App</span>
+      <span class="htag">Discovery + Conversion</span>
+      <span class="htag-v">Spiritual Tech</span><span class="htag-v">UX/UI</span>
+    </div>
+    <div class="hero-glyph">☽</div>
+    <h1 class="h-title">Designing trust<br>in a <em>cosmic</em> world</h1>
+    <p class="h-sub">Call Astro was my first foray into spiritual tech — an entirely new industry. My challenge wasn't just designing interfaces, it was understanding a category, its users, and what makes them trust a platform enough to share their most personal questions with a stranger.</p>
+    <div class="h-meta">
+      <div><div class="ml">Company</div><div class="mv">VAS Ventures</div></div>
+      <div><div class="ml">Role</div><div class="mv">UX/UI Designer</div></div>
+      <div><div class="ml">Deliverables</div><div class="mv">Website + Mobile App</div></div>
+      <div><div class="ml">Projects</div><div class="mv">Call Astro · Vastu Craft Pro</div></div>
+      <div><div class="ml">Tools</div><div class="mv">Figma · Prototyping</div></div>
+    </div>
+  </div>
+  <div class="hero-strip">
+    <div class="strip-track">
+      <div class="strip-item"><span class="dot"></span>Design Challenges</div>
+      <div class="strip-item"><span class="dot"></span>Visual Decisions</div>
+      <div class="strip-item"><span class="dot"></span>Website Design</div>
+      <div class="strip-item"><span class="dot"></span>Vastu Craft Pro</div>
+      <div class="strip-item"><span class="dot"></span>Results & Impact</div>
+      <div class="strip-item"><span class="dot"></span>Design Challenges</div>
+      <div class="strip-item"><span class="dot"></span>Visual Decisions</div>
+      <div class="strip-item"><span class="dot"></span>Website Design</div>
+      <div class="strip-item"><span class="dot"></span>Vastu Craft Pro</div>
+      <div class="strip-item"><span class="dot"></span>Results & Impact</div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="s1">
+  <div class="eyebrow"><span class="n">01</span>Design Challenges</div>
+  <h2 class="sec-title">Designing for a world I'd never entered</h2>
+  <p class="body-text">Call Astro already had a customer base when I joined. This wasn't a 0→1 build — it was about adding meaningful functionality to an existing product while ensuring every new surface felt native to the brand and trustworthy to its audience.</p>
+  <p class="body-text">The real challenge was internal: I had never worked in spiritual tech before. Astrology, numerology, tarot, Vastu — these weren't just features to design around. They were belief systems with their own language, rituals, and user expectations. Getting the design wrong wouldn't just feel off — it would feel disrespectful.</p>
+  <div class="callout">"Before I could design for this audience, I had to understand what they were actually looking for — and it wasn't just predictions. It was certainty in uncertain times."</div>
+  <div class="ch-grid">
+    <div class="ch-card"><div class="ch-icon">🌐</div><div class="ch-title">Industry immersion from scratch</div><div class="ch-desc">First time designing in the spiritual/wellness category. Understanding user psychology — why someone turns to an astrologer — shaped every layout decision.</div></div>
+    <div class="ch-card"><div class="ch-icon">🤝</div><div class="ch-title">Trust as the core UX metric</div><div class="ch-desc">This audience doesn't convert on flashy UI. Trust signals — astrologer credentials, reviews, response times — had to be front and centre.</div></div>
+    <div class="ch-card"><div class="ch-icon">📱</div><div class="ch-title">Desktop → mobile parity</div><div class="ch-desc">The website existed only on desktop. Most users were on mobile. Bringing the full experience to smaller screens without losing depth was key.</div></div>
+    <div class="ch-card"><div class="ch-icon">⚡</div><div class="ch-title">Low iteration environment</div><div class="ch-desc">Unlike Medos, there wasn't room for extensive back-and-forth. Designs needed to be confident and well-reasoned from the first presentation.</div></div>
+  </div>
+  <div class="callout-dark">
+    <div class="cd-label">The mindset shift</div>
+    <div class="cd-text">I stopped thinking "what looks good for an astrology app" and started asking: what does someone feel when they're considering calling a stranger about their marriage or health — and what does design do to ease that?</div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="sec" id="s2">
+  <div class="eyebrow"><span class="n">02</span>Visual Design Decisions</div>
+  <h2 class="sec-title">Every colour and type choice had a reason</h2>
+  <p class="body-text">The visual language of spiritual tech is loaded with clichés — dark purples, generic star patterns, heavy gold gradients. My goal was to feel premium and trustworthy without tipping into generic horoscope-app territory.</p>
+  <div class="vis-grid">
+    <div class="vis-card" style="--vc:#7c5cbf"><div class="vc-swatch" style="background:linear-gradient(135deg,#0e0b1f,#2a1a50)"></div><div class="vc-title">Deep night palette</div><div class="vc-desc">Dark backgrounds signal depth — this isn't a playful app, it's a trusted advisor.</div></div>
+    <div class="vis-card" style="--vc:#c9a84c"><div class="vc-swatch" style="background:linear-gradient(135deg,#c9a84c,#e8d080)"></div><div class="vc-title">Warm gold accents</div><div class="vc-desc">Gold communicates heritage and wisdom — used sparingly for CTAs and highlights only.</div></div>
+    <div class="vis-card" style="--vc:#c4aef0"><div class="vc-swatch" style="background:linear-gradient(135deg,#3a2a60,#7c5cbf)"></div><div class="vc-title">Soft violet mid-tones</div><div class="vc-desc">Bridges dark backgrounds and gold — creates mysticism without feeling heavy.</div></div>
+    <div class="vis-card" style="--vc:#c9a84c"><div class="vc-swatch" style="background:var(--white);border:1px solid rgba(0,0,0,.08);display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:800">Aa</div><div class="vc-title">Strong type hierarchy</div><div class="vc-desc">Display type for authority, body for clarity — weight contrast creates editorial confidence.</div></div>
+    <div class="vis-card" style="--vc:#7c5cbf"><div class="vc-swatch" style="background:linear-gradient(135deg,#1a1030,#0e0b1f);display:flex;align-items:center;justify-content:center;font-size:1.2rem">✦ ☽ ★</div><div class="vc-title">Restrained iconography</div><div class="vc-desc">Celestial symbols used minimally — enough to set context, not so much they overwhelm.</div></div>
+    <div class="vis-card" style="--vc:#c9a84c"><div class="vc-swatch" style="background:linear-gradient(135deg,#fffbf0,#fff8ec)"></div><div class="vc-title">Warm light surfaces</div><div class="vc-desc">Cards use warm whites — never cold or clinical. The product needed to feel welcoming.</div></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="sec" id="s3">
+  <div class="eyebrow"><span class="n">03</span>Website Design</div>
+  <h2 class="sec-title">From desktop-only to a full responsive experience</h2>
+  <p class="body-text">The Call Astro website was the primary surface where users discovered astrologers, browsed services, and decided to connect. It existed only on desktop when I joined. My job was to design a mobile version retaining every conversion touchpoint — adapted for how spiritual-tech users actually browse: on their phones, often late at night, often in private.</p>
+  <div class="callout-gold">
+    <div class="cg-icon">📊</div>
+    <div class="cg-text"><strong>The conversion insight:</strong> Drop-off wasn't at payment — it was at astrologer selection. Users needed enough information to feel confident before clicking "Talk now." This shaped the entire information hierarchy for both platforms.</div>
+  </div>
+  <div class="site-grid">
+    <div class="site-card"><div class="sc-label">Desktop</div><div class="sc-title">Information density with trust signals</div><div class="sc-text">Astrologer cards with ratings, experience, speciality, pricing, and live availability — visible without a click.</div><span class="sc-tag">Discovery-first layout</span></div>
+    <div class="site-card"><div class="sc-label">Mobile</div><div class="sc-title">Thumb-friendly, conversion-focused</div><div class="sc-text">Stacked cards, sticky CTAs, reduced cognitive load. Same confidence as desktop in a distraction-heavy context.</div><span class="sc-tag">Traffic increased significantly</span></div>
+    <div class="site-card"><div class="sc-label">Astrologer profiles</div><div class="sc-title">Trust through transparency</div><div class="sc-text">Verified credentials, review breakdowns, speciality descriptions, session counts. Users had to feel they were choosing a professional.</div><span class="sc-tag">Key conversion surface</span></div>
+    <div class="site-card"><div class="sc-label">Services navigation</div><div class="sc-title">Clarity across a broad offering</div><div class="sc-text">8+ services — from Kundli to Vastu to live chat. Clear categorisation kept users from feeling lost in the breadth.</div><span class="sc-tag">Reduced decision fatigue</span></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="sec" id="s4">
+  <div class="eyebrow"><span class="n">04</span>Vastu Craft Pro</div>
+  <h2 class="sec-title">Designing an app for a niche I had to learn first</h2>
+  <p class="body-text">Vastu Craft Pro was a standalone mobile app for architects, homeowners, and developers wanting AI-powered Vastu compliance analysis for architectural blueprints. It started as an idea — I helped design it into a real product.</p>
+  <p class="body-text">The challenge was two-layered: understanding what Vastu analysis means (direction, room placement, energy flow) and making that technical output feel clear and actionable to a non-expert user.</p>
+  <div class="callout-dark">
+    <div class="cd-label">Core user flow</div>
+    <div class="cd-text">Login → Dashboard (key feature summary) → Upload blueprint → Edit lines & annotate → Receive detailed Vastu report → Access workshops → Use live compass</div>
+  </div>
+  <div class="flow-wrap">
+    <div class="flow-step"><div class="fs-icon">🔑</div><div class="fs-body"><div class="fs-title">Login & onboarding</div><div class="fs-desc">Low-friction entry with just enough orientation for first-time users — not a tutorial wall, just enough context to start confidently.</div></div></div>
+    <div class="flow-step"><div class="fs-icon">📊</div><div class="fs-body"><div class="fs-title">Dashboard — Vastu command centre</div><div class="fs-desc">Summary view of the most important features and recent analyses. Returning users should know exactly where to go within 3 seconds.</div><span class="fs-note">Summary-first, not feature-list</span></div></div>
+    <div class="flow-step"><div class="fs-icon">📐</div><div class="fs-body"><div class="fs-title">Blueprint upload & annotation</div><div class="fs-desc">Users upload a floor plan, then edit room lines or add directional details. The tricky UX: making architectural editing feel approachable — not like a CAD tool — for non-technical users.</div><span class="fs-note">Simplified annotation — not a design tool</span></div></div>
+    <div class="flow-step"><div class="fs-icon">📋</div><div class="fs-body"><div class="fs-title">Detailed Vastu report</div><div class="fs-desc">Room-by-room analysis, directional recommendations, and issue flags. Designed to be scannable for quick decisions and detailed for deep reading.</div><span class="fs-note">Two reading modes: scan and deep-dive</span></div></div>
+    <div class="flow-step"><div class="fs-icon">🧭</div><div class="fs-body"><div class="fs-title">Live compass + workshops</div><div class="fs-desc">An in-app live compass for real-time directional orientation, plus expert-led workshops — extending the product beyond analysis into education.</div></div></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="sec" id="s5">
+  <div class="eyebrow"><span class="n">05</span>Results & Impact</div>
+  <h2 class="sec-title">What changed after the designs went live</h2>
+  <p class="body-text">The most measurable outcome was traffic growth — the team noted a significant increase in website traffic after the mobile version launched. A product that previously lived only on desktop was now reachable by the majority of users who browse on their phones.</p>
+  <div class="out-grid">
+    <div class="out-card oc-a"><div class="oc-num">↑</div><div class="oc-lbl">Significant traffic increase after mobile launch</div></div>
+    <div class="out-card oc-b"><div class="oc-num">2</div><div class="oc-lbl">Products designed: website + Vastu Craft Pro app</div></div>
+    <div class="out-card oc-c"><div class="oc-num">8+</div><div class="oc-lbl">Service categories designed across the platform</div></div>
+  </div>
+  <div class="callout-gold">
+    <div class="cg-icon">✦</div>
+    <div class="cg-text"><strong>The real win:</strong> Walking into an unfamiliar industry, doing the research to understand its users, and delivering designs confident enough to go live with minimal iteration. This project proved I can design outside my comfort zone without losing quality.</div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="sec">
+  <div class="eyebrow"><span class="n">06</span>What I Learned</div>
+  <h2 class="sec-title">Designing outside your comfort zone</h2>
+  <div class="learn-list">
+    <div class="learn-item"><div class="li-ico">🌍</div><div class="li-txt"><strong>Industry knowledge is a design input.</strong> You can't design a trustworthy spiritual platform without understanding what trust means to that audience. I had to become a temporary student of Vastu and astrology before I could design for it.</div></div>
+    <div class="learn-item"><div class="li-ico">🎯</div><div class="li-txt"><strong>Conversion is an emotion, not a button.</strong> In spiritual tech, users convert when they feel safe — not when they see a big CTA. Every layout decision was a trust decision first.</div></div>
+    <div class="learn-item"><div class="li-ico">📱</div><div class="li-txt"><strong>Mobile is not a smaller desktop.</strong> Designing the mobile website wasn't a responsive adaptation — it was a rethink of what information matters most when someone's on their phone, considering something deeply personal.</div></div>
+    <div class="learn-item"><div class="li-ico">⚡</div><div class="li-txt"><strong>Confidence with fewer iterations is a skill.</strong> When you don't have the luxury of many feedback rounds, your research and reasoning have to do the heavy lifting upfront.</div></div>
+  </div>
+</section>
+
+<div class="cta-sec" id="cta">
+  <div>
+    <div class="cta-note">Explore more</div>
+    <div class="cta-head">See the Medos case study →</div>
+  </div>
+  <div class="cta-btns">
+    <a href="https://www.figma.com/design/ETci9Ukqz3vPu4okoTZMr8/Figma-Resources?node-id=116-21382" class="btn-d" target="_blank">View Figma file ↗</a>
+    <a href="work.html" class="btn-g">← All work</a>
+  </div>
+</div>
+
+<script>
+const cursor=document.getElementById('cursor'),cursorRing=document.getElementById('cursorRing');
+let mx=-100,my=-100,rx=-100,ry=-100;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cursor.style.left=mx+'px';cursor.style.top=my+'px';});
+(function loop(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;cursorRing.style.left=rx+'px';cursorRing.style.top=ry+'px';requestAnimationFrame(loop);})();
+document.querySelectorAll('a,.ch-card,.learn-item,.vis-card,.site-card,.flow-step').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cursor.classList.add('big');cursorRing.classList.add('big');});
+  el.addEventListener('mouseleave',()=>{cursor.classList.remove('big');cursorRing.classList.remove('big');});
+});
+document.addEventListener('scroll',()=>{
+  const h=document.documentElement.scrollHeight-window.innerHeight;
+  document.getElementById('prog').style.width=(window.scrollY/h*100)+'%';
+});
+const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis');}),{threshold:0.07});
+document.querySelectorAll('.sec,.cta-sec').forEach(s=>obs.observe(s));
+</script>
+</body>
+</html>
