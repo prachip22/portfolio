@@ -1,0 +1,80 @@
+/* Phone layout. Desktop and tablet are untouched; everything here only
+   applies on narrow screens. !important is needed to beat the inline styles. */
+
+@media (max-width: 640px) {
+  /* Comfortable tap targets (44px) for nav and footer links */
+  nav a, footer a {
+    min-height: 44px;
+    box-sizing: border-box;
+    display: inline-flex !important;
+    align-items: center;
+  }
+
+  /* Header: tighter top spacing */
+  .site-nav { padding: 20px 0 !important; row-gap: 4px !important; }
+
+  /* Home hero: fit name, intro and buttons on the first screen */
+  /* --header-h is measured by site.js; 132px is the phone header's height */
+  section[style*="min-height: 820px"] {
+    min-height: calc(100svh - var(--header-h, 132px)) !important;
+    box-sizing: border-box;
+    padding-bottom: 24px !important;
+  }
+  section[style*="min-height: 820px"] > div { margin-top: 24px !important; gap: 20px !important; }
+  section[style*="min-height: 820px"] > div > div { gap: 4px 20px !important; }
+
+  /* Home work list: number + year on top, title and description full width */
+  .row {
+    grid-template-columns: minmax(0, 1fr) auto !important;
+    gap: 12px 16px !important;
+    padding: 24px 0 !important;
+  }
+  .row > span:nth-child(1) { grid-column: 1; grid-row: 1; }
+  .row > span:nth-child(3) { grid-column: 2; grid-row: 1; gap: 12px !important; font-size: 14px !important; color: var(--muted); }
+  .row > span:nth-child(2) { grid-column: 1 / -1; grid-row: 2; }
+  .row .arrow { width: 22px; height: 22px; color: var(--fg); }
+  #work { padding: 32px 0 64px !important; }
+
+  /* Footer "Let's talk" link: taller tap area */
+  footer a[style*="font-size: clamp(32px"] { padding: 6px 0; }
+  footer { padding-top: 40px !important; }
+
+  /* Case study hero */
+  header[data-blobs] { min-height: min(760px, 100svh) !important; }
+  header[data-blobs] > div > div:last-child { padding-bottom: 40px !important; gap: 20px !important; }
+  header[data-blobs] h1 { font-size: min(64px, 15vw) !important; }
+
+  /* Section rhythm: less dead space between blocks */
+  section[style*="padding: 64px 0"] { padding: 40px 0 !important; }
+  section[style*="gap: 24px 64px"] { gap: 16px !important; }
+  section[style*="gap: 32px 80px"] { gap: 20px !important; }
+  section p[style*="font-size: 19px"],
+  section div[style*="font-size: 19px"] { font-size: 17px !important; }
+  dl { padding: 28px 0 !important; gap: 20px 24px !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  figure[style*="margin: 64px 0"] { margin: 40px 0 !important; }
+  figure[style*="margin: 0 0 96px"] { margin-bottom: 56px !important; }
+  div[style*="margin-bottom: 64px"] { margin-bottom: 40px !important; gap: 16px !important; }
+  div[style*="margin: 0 0 64px"] { margin-bottom: 40px !important; }
+  a.next { padding: 40px 0 !important; }
+  a.next .arrow { width: 36px; height: 36px; flex-shrink: 0; }
+  a.next > span:last-child { font-size: clamp(36px, 12vw, 56px) !important; gap: 16px !important; }
+
+  /* About page */
+  /* Same hero height as the case studies: open space on top, title at the bottom */
+  .about-hero {
+    min-height: calc(min(760px, 100svh) - var(--header-h, 132px)) !important;
+    padding: 24px 0 40px !important;
+    gap: 28px !important;
+  }
+  .about-hero img { order: -1; max-width: min(160px, 18svh) !important; flex-basis: auto !important; align-self: flex-start !important; }
+  section[style*="padding: 120px 0 64px"] { padding: 64px 0 48px !important; gap: 28px !important; }
+  #contact a[href^="mailto:"] { font-size: 22px !important; overflow-wrap: anywhere; }
+}
+
+/* When the logo and links wrap onto two lines, line the links up with the logo */
+@media (max-width: 520px) {
+  .site-nav > div { margin-left: -14px; }
+}
+
+/* Shared nav: keyboard focus ring on every page */
+.site-nav a:focus-visible { outline: 2px solid var(--fg); outline-offset: 4px; }
